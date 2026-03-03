@@ -1,42 +1,39 @@
-# mediaLab3
+# mediaLab3 - Augmented Reality Application
 
-This lab aims to build your first Augmented Reality (AR) app.
+## Overview
+This repository contains my first Augmented Reality (AR) application built for Lab 3. The application utilizes AR.js and A-Frame to project a custom 3D model onto a physical marker using a device's webcam. 
 
-There are many open source alternatives to build augmented reality application. One of the web based solution is AR.js. You can try a huge set of examples: 
-https://github.com/stemkoski/AR-Examples
+## Chosen Path: Option A
+For this lab, I chose **Option A**. 
+Instead of a simple cube, I created a **custom complex 3D structure**. The model is an animated, rotating robot built using grouped 3D primitives (boxes, spheres, and cylinders). 
 
-# Requirements for repository
-  - You have to clone this repository and make two branches (master and develop).
-  - The develop branch should contain commits of every new feature of the AR application.
-  - When all features will be ready you have to merge the development branch to the master.
+Features of the custom 3D model include:
+* A colorful main body and head.
+* Spheres mapped to create eyes and pupils.
+* Rotated cylinders serving as arms and legs.
+* A custom jetpack attached to the back of the robot.
+* Continuous 360-degree rotation animation.
 
-# Requirements for AR application
-There are three options to choose from. 
+The application is programmed to recognize the standard default **'Hiro'** marker.
 
-Option A:
-  - Create a 3D model using Three.js and integrate into laboratory sample. 
-  - 3D model must be complex structure made by you.
+## Browser Testing Validation
+As per the general requirements, this AR application has been successfully tested on the following browsers and devices:
+* **Browser 1:** Google Chrome (Version 122.0) on Mobile/Desktop
+* **Browser 2:** Safari (iOS 17) on Apple iPhone
 
-Option B:
-  - Make your own marker like 'Hiro'.
-  - The application should be able to recognize your marker and display a cube when it is present.
+## How to Run the Project
 
-Option C:
-  - It is your chance to show your skills and creativity.
-  - You can add extra features to existing AR.js examples.
-  - Make different markers to control a video/audio player.
-  - Or anything other.
-  
-The general requirements for option A, B & C:
-  - Test application on at least two browsers and specify in README.md which version and browser it was.
-  - To pass this lab, you have to fully complete an option.  
-  
-# Important notes
-  - SSL server is needed to run this lab material.
-  - You will be needed to generate self signed sertificate and set up your web server. 
-You can try to use these file servers:  
-  - Apache: https://www.raspberrypi.org/documentation/remote-access/web-server/apache.md 
-  - Tomcat: http://androidsrc.net/installing-tomcat8-raspberry-pi-3/ 
-  - HFS: http://www.rejetto.com/hfs/ or any other server.
-Proxy http to https:
-  - https://technique.arscenic.org/lamp-linux-apache-mysql-php/apache-le-serveur-http/modules-complementaires/article/installer-et-configurer-le-module-ssl-pour-apache2?fbclid=IwAR1_nXNQlrMIdJ5tilVUyr45xeiA91yw21vhnMxWHnuvY01VTd2FVR_T2ao  
+### Option 1: Live Demo (GitHub Pages)
+The easiest way to view this project is through the live secure deployment:
+1. Open this link on your smartphone: `https://AugustinasSoftw.github.io/multimedijosSistemos-LAB3-/src/` *(Update this path to your exact HTML file if needed)*
+2. Accept the camera permissions.
+3. Point your camera at a printed or digital **Hiro marker**.
+
+### Option 2: Local SSL Server
+To run this locally, you must bypass the browser's webcam security restrictions by running a secure HTTPS server:
+1. Clone this repository and navigate to the `src` folder.
+2. Generate a self-signed SSL certificate using OpenSSL:
+   `openssl req -newkey rsa:2048 -new -nodes -x509 -days 365 -keyout key.pem -out cert.pem -subj "/C=US/ST=State/L=City/O=Organization/CN=localhost"`
+3. Start a local Node.js server with the generated keys:
+   `npx http-server -S -C cert.pem -K key.pem`
+4. Access the provided `https://192.168...` IP address on your mobile device connected to the same network.
